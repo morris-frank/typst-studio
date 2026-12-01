@@ -8,12 +8,17 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      MISE_TASK_RUN_AUTO_INSTALL: "false"
     steps:
       - uses: actions/checkout@v4
       # Installs the exact toolchain from mise.toml/mise.lock — same as local.
       - uses: jdx/mise-action@v2
         with:
           cache: true
+          # Only what CI runs: mermaid-cli trips mise's npm trust policy
+          # (chromium-bidi without provenance) and the plugin build doesn't need it.
+          install_args: node pnpm prek gitleaks aqua:google/osv-scanner
       - run: pnpm install --frozen-lockfile
       # The prek hooks ARE the lint/format/typecheck gate — one definition.
       - run: prek run --all-files --show-diff-on-failure
