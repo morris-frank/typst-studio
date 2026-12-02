@@ -1,4 +1,4 @@
-<img src="brand/icon/icon-typst-studio-on-obsidian-512.png" align="left" width="128" hspace="16" alt="typst-studio icon">
+<img src="icons/icon.png" align="left" width="128" hspace="16" alt="typst-studio icon">
 
 <h3>typst-studio</h3>
 
